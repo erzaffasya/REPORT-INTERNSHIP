@@ -379,7 +379,7 @@
                                                         <i class="fas fa-calendar-week me-1"></i> Laporan Mingguan
                                                     </label>
                                                     <div style="background: #f0fff4; border-radius: 8px; padding: 1rem; border-left: 4px solid #48bb78;">
-                                                        {!! $report->mingguan !!}
+                                                        {!! $report->safeHtml('mingguan') !!}
                                                     </div>
                                                 </div>
                                             @endif
@@ -411,7 +411,7 @@
                                                     </div>
                                                     @if($report->$key)
                                                         <div class="mt-2" style="color: #4a5568; font-size: 0.9rem;">
-                                                            {!! Str::limit(strip_tags($report->$key), 150) !!}
+                                                            {{ Str::limit(html_entity_decode(strip_tags($report->$key)), 150) }}
                                                         </div>
                                                     @endif
                                                 </div>

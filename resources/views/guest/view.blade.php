@@ -65,7 +65,7 @@
                   <div class="d-flex align-items-center mb-sm-0 mb-4">
                     <div class="ms-2 mx-4">
                       <p align = "justify">
-                        {!! $laporan->mingguan !!}
+                        {!! $laporan->safeHtml('mingguan') !!}
                       </p>
                     </div>
                   </div>
@@ -85,7 +85,7 @@
                 <div class="d-flex align-items-center mb-sm-0 mb-4">
                   <div class="ms-2 mx-4">
                     <p align = "justify">
-                      {!! $laporan->senin !!}
+                      {!! $laporan->safeHtml('senin') !!}
                     </p>
                   </div>
                 </div>
@@ -102,7 +102,7 @@
                 <div class="d-flex align-items-center mb-sm-0 mb-4">
                   <div class="ms-2 mx-4">
                     <p align = "justify">
-                      {!! $laporan->selasa !!}
+                      {!! $laporan->safeHtml('selasa') !!}
                     </p>
                   </div>
                 </div>
@@ -119,7 +119,7 @@
                 <div class="d-flex align-items-center mb-sm-0 mb-4">
                   <div class="ms-2 mx-4">
                     <p align = "justify">
-                      {!! $laporan->rabu !!}
+                      {!! $laporan->safeHtml('rabu') !!}
                     </p>
                   </div>
                 </div>
@@ -136,7 +136,7 @@
                 <div class="d-flex align-items-center mb-sm-0 mb-4">
                   <div class="ms-2 mx-4">
                     <p align = "justify">
-                      {!! $laporan->kamis !!}
+                      {!! $laporan->safeHtml('kamis') !!}
                     </p>
                   </div>
                 </div>
@@ -153,7 +153,7 @@
                 <div class="d-flex align-items-center mb-sm-0 mb-4">
                   <div class="ms-2 mx-4">
                     <p align = "justify">
-                      {!! $laporan->jumat !!}
+                      {!! $laporan->safeHtml('jumat') !!}
                     </p>
                   </div>
                 </div>

@@ -569,7 +569,7 @@
                                             <div class="mb-3">
                                                 <p class="mb-2"><strong><i class="fas fa-calendar-week me-1"></i> Laporan Mingguan:</strong></p>
                                                 <div style="background: #edf2f7; border-radius: 8px; padding: 1rem; line-height: 1.7;">
-                                                    {!! $item->mingguan !!}
+                                                    {!! $item->safeHtml('mingguan') !!}
                                                 </div>
                                             </div>
                                         @endif
@@ -589,7 +589,7 @@
                                                 <strong style="color: #4a5568;">{{ $day }}:</strong>
                                                 <span style="color: {{ $item->$key ? '#2d3748' : '#a0aec0' }};">
                                                     @if($item->$key)
-                                                        {!! Str::limit(strip_tags($item->$key), 100) !!}
+                                                        {{ Str::limit(html_entity_decode(strip_tags($item->$key)), 100) }}
                                                     @else
                                                         <em>Belum diisi</em>
                                                     @endif

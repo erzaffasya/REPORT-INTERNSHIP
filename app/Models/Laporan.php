@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
+use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 use Carbon\Carbon;
 
 class Laporan extends Model
@@ -132,6 +134,37 @@ class Laporan extends Model
             'week_start_date' => $weekStart->toDateString(),
             'isVerif' => self::STATUS_NEW,
         ]);
+    }
+
+    /**
+     * Isi laporan (HTML dari TinyMCE) yang aman ditampilkan dengan {!! !!}.
+     * Isian ditulis peserta magang dan dibaca admin/tamu, jadi <script>,
+     * atribut on*, dan URL javascript: dibuang; format teks/tabel/gambar tetap.
+     */
+    public function safeHtml(string $field): string
+    {
+        return self::sanitizeHtml($this->{$field});
+    }
+
+    public static function sanitizeHtml(?string $html): string
+    {
+        static $sanitizer = null;
+
+        if ($html === null || $html === '') {
+            return '';
+        }
+
+        $sanitizer ??= new HtmlSanitizer(
+            (new HtmlSanitizerConfig())
+                ->allowSafeElements()
+                ->allowAttribute('style', '*')
+                ->allowRelativeLinks()
+                ->allowRelativeMedias()
+                ->allowMediaSchemes(['http', 'https', 'data'])
+                ->withMaxInputLength(-1)
+        );
+
+        return $sanitizer->sanitize($html);
     }
 
     /**

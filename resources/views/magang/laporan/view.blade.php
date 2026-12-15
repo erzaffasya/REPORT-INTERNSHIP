@@ -495,7 +495,7 @@
                         </div>
                         <div class="card-body">
                             <div class="weekly-content">
-                                {!! $laporan->mingguan !!}
+                                {!! $laporan->safeHtml('mingguan') !!}
                             </div>
                         </div>
                     </div>
@@ -534,7 +534,7 @@
                         <div class="card-body">
                             @if ($laporan->$day != null)
                                 <div class="day-content">
-                                    {!! $laporan->$day !!}
+                                    {!! $laporan->safeHtml($day) !!}
                                 </div>
                             @else
                                 <p class="empty-day-hint">Belum ada laporan untuk hari ini.</p>
