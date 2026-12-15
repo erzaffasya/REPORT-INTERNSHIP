@@ -98,7 +98,7 @@ class Laporan extends Model
     /**
      * Get Senin minggu ini
      */
-    public static function getMondayOfWeek(Carbon $date = null)
+    public static function getMondayOfWeek(?Carbon $date = null)
     {
         $date = $date ?? Carbon::now();
         return $date->copy()->startOfWeek(Carbon::MONDAY);
@@ -118,7 +118,7 @@ class Laporan extends Model
     /**
      * Buat laporan baru jika belum ada untuk minggu tersebut
      */
-    public static function createIfNotExists($userId, $divisiId, Carbon $weekStart = null)
+    public static function createIfNotExists($userId, $divisiId, ?Carbon $weekStart = null)
     {
         $weekStart = $weekStart ?? self::getMondayOfWeek();
 
