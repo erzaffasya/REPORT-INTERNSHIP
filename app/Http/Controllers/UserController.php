@@ -34,7 +34,7 @@ class UserController extends Controller
             'name' => 'required',
             'email' => 'required|email|unique:users',
             'password' => 'required',
-            'role' => 'required'
+            'role' => 'required|in:admin,magang'
         ]);
 
         User::create([
@@ -62,9 +62,17 @@ class UserController extends Controller
     public function update(Request $request, $id)
     {
         $user = User::findOrFail($id);
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:users,email,' . $user->id,
+            'role' => 'required|in:admin,magang',
+        ]);
         $user->name = $request->name;
         $user->email = $request->email;
-        $user->password = bcrypt($request->password);
+        // Form edit: "Kosongkan jika tidak ingin mengubah" -> jangan timpa sandi dengan kosong
+        if ($request->filled('password')) {
+            $user->password = bcrypt($request->password);
+        }
         $user->role = $request->role;
         $user->sekolah = $request->sekolah;
         $user->kelas = $request->kelas;
@@ -77,8 +85,13 @@ class UserController extends Controller
 
         public function updateTalent(Request $request)
         {
+            $request->validate([
+                'user_id' => 'required|exists:users,id',
+                'talent' => 'array',
+                'talent.*' => 'nullable|numeric|min:0|max:1',
+            ]);
             UserTalent::where('user_id', $request->user_id)->delete();
-            foreach ($request->talent as $key => $value) {
+            foreach ($request->input('talent', []) as $key => $value) {
                 if ($value != null && $value != 0) {
                     UserTalent::create([
                         'user_id' => $request->user_id,
@@ -93,8 +106,8 @@ class UserController extends Controller
     public function addTalentUser(Request $request, $userId)
     {
         $request->validate([
-            'talent_id' => 'required|numeric',
-            'score' => 'required|numeric',
+            'talent_id' => 'required|exists:talent,id',
+            'score' => 'required|numeric|min:0|max:1',
         ]);
 
         UserTalent::create([
@@ -108,8 +121,8 @@ class UserController extends Controller
 
     public function delete($id)
     {
-        User::findOrfail($id)->delete();
+        User::findOrFail($id)->delete();
         return back()
-            ->with('success', 'User berhasil diedit!');
+            ->with('success', 'User berhasil dihapus!');
     }
 }

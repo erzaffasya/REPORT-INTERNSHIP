@@ -11,6 +11,7 @@ use App\Models\Program;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 
@@ -61,7 +62,7 @@ class ProgramController extends Controller
             ->where('users.role', 'magang')->get();
         $Divisi = Divisi::where('program_id', $id)->get();
         $user = User::all();
-        $Program = Program::where('id', $id)->first();
+        $Program = Program::findOrFail($id);
         $today = Carbon::now();
         $end = Carbon::parse($Program->periode_berakhir);
         $periode = (int) $today->diffInDays($end, false);
@@ -104,8 +105,7 @@ class ProgramController extends Controller
 
     public function destroy($id)
     {
-        // dd('asd');
-        $Program = Program::find($id);
+        $Program = Program::findOrFail($id);
         $Divisi = Divisi::where('program_id', $Program->id)->get();
         // dd($Divisi, $Program);
         foreach ($Divisi as $item) {
@@ -119,32 +119,15 @@ class ProgramController extends Controller
             ->with('delete', 'Program Berhasil Dihapus');
     }
 
-    public function tambahjadwal()
-    {
-        Program::create([
-            'judul' => '1',
-            'detail' => '1',
-        ]);
-        return True;
-    }
-
+    /**
+     * Buat laporan minggu ini untuk semua anggota divisi di program yang sedang aktif.
+     * Sama dengan perintah terjadwal `laporan:create-weekly`: satu laporan per
+     * user + divisi + minggu (tidak dobel), status awal "Belum Diisi".
+     */
     public function laporanManual()
     {
-        $program = Program::all();
-        $data = NULL;
-        foreach ($program as $item) {
-            $date_diff = (int) Carbon::parse($item->periode_mulai)->diffInDays(Carbon::parse($item->periode_berakhir), false) + 1;
-            if ($date_diff >= "0") {
-                $divisi = Divisi::select('akses_divisi.user_id', 'akses_divisi.divisi_id', 'divisi.program_id')->join('akses_divisi', 'akses_divisi.divisi_id', 'divisi.id')->where('divisi.program_id', $item->id)->get();
-                foreach ($divisi as $divisis) {
-                    Laporan::create([
-                        'isVerif' => False,
-                        'user_id' => $divisis->user_id,
-                        'divisi_id' => $divisis->divisi_id,
-                    ]);
-                }
-            }
-        }
+        Artisan::call('laporan:create-weekly');
+
         return back();
     }
 }

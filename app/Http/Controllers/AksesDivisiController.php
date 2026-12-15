@@ -40,9 +40,12 @@ class AksesDivisiController extends Controller
 
     public function delete($id)
     {
-        $dataAkses_divisi = Akses_divisi::find($id);
-        Akses_divisi::where('id', $id)->delete();
-        NilaiUsers::where('user_id',$dataAkses_divisi->user_id)->delete();
+        $dataAkses_divisi = Akses_divisi::findOrFail($id);
+        $dataAkses_divisi->delete();
+        // Hanya nilai di divisi ini; nilai user di divisi/program lain tetap
+        NilaiUsers::where('user_id', $dataAkses_divisi->user_id)
+            ->where('divisi_id', $dataAkses_divisi->divisi_id)
+            ->delete();
         return redirect()->back()
             ->with('success', 'Data berhasil dihapus');
     }

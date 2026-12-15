@@ -16,25 +16,34 @@ class BeritaAcaraController extends Controller
         return view('admin.berita.index', compact('berita', 'divisi','dataDivisi'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request, $divisi)
     {
-        BeritaAcara::create($request->all());
+        $data = $request->validate([
+            'judul' => 'required|string|max:255',
+            'deskripsi' => 'required|string|max:255',
+        ]);
+        Divisi::findOrFail($divisi);
+
+        BeritaAcara::create($data + ['divisi_id' => $divisi]);
         return back()->with('success', 'Data Berhasil ditambahkan');
     }
 
     public function update(Request $request, $id)
     {
-        $berita = BeritaAcara::find($id);
-        $berita->judul = $request->judul;
-        $berita->deskripsi = $request->deskripsi;
+        $data = $request->validate([
+            'judul' => 'required|string|max:255',
+            'deskripsi' => 'required|string|max:255',
+        ]);
+        $berita = BeritaAcara::findOrFail($id);
+        $berita->judul = $data['judul'];
+        $berita->deskripsi = $data['deskripsi'];
         $berita->save();
         return back()->with('success', 'Data Berhasil diubah');
     }
 
     public function destroy($id)
     {
-        $berita = BeritaAcara::find($id);
-        $berita->delete();
+        BeritaAcara::findOrFail($id)->delete();
         return back()->with('success', 'Data berhasil dihapus');
     }
 }

@@ -57,7 +57,8 @@ class SAWService
     {
         $totalWeight = array_sum($weights);
         
-        if ($totalWeight === 0) {
+        // Bobot dari JSON bisa string/float: `=== 0` tidak menangkap 0.0 -> bagi nol
+        if ($totalWeight <= 0) {
             return 0;
         }
 
