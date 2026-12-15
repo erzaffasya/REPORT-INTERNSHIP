@@ -39,8 +39,10 @@ class KirimLaporan extends Command
         $skipped = 0;
 
         // Ambil semua program yang masih aktif
-        $programs = Program::where('periode_mulai', '<=', $today)
-            ->where('periode_berakhir', '>=', $today)
+        // Kolom periode bertipe DATE: bandingkan dengan tanggal saja, kalau tidak
+        // hari terakhir program ('2026-04-04' >= '2026-04-04 10:00:00') terlewat.
+        $programs = Program::where('periode_mulai', '<=', $today->toDateString())
+            ->where('periode_berakhir', '>=', $today->toDateString())
             ->get();
 
         if ($programs->isEmpty()) {
