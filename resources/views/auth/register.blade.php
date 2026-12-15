@@ -27,8 +27,6 @@
   <!-- Nucleo Icons -->
   <link href="tadmin/assets/css/nucleo-icons.css" rel="stylesheet" />
   <link href="tadmin/assets/css/nucleo-svg.css" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
   <link href="tadmin/assets/css/nucleo-svg.css" rel="stylesheet" />
   <!-- CSS Files -->
   <link id="pagestyle" href="tadmin/assets/css/soft-ui-dashboard.css?v=1.0.7" rel="stylesheet" />
@@ -112,14 +110,17 @@
             <div class="card-body">
               <form role="form" action="{{route('register')}}" method="post">
                 @csrf
+                @if ($errors->any())
+                  <div class="alert alert-danger text-white text-sm py-2" role="alert">{{ $errors->first() }}</div>
+                @endif
                 <div class="mb-3">
-                  <input type="text" name="name" class="form-control" placeholder="Name" aria-label="Name">
+                  <input type="text" name="name" value="{{ old('name') }}" class="form-control" placeholder="Name" aria-label="Name" required>
                 </div>
                 <div class="mb-3">
-                  <input type="email" name="email" class="form-control" placeholder="Email" aria-label="Email">
+                  <input type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="Email" aria-label="Email" required>
                 </div>
                 <div class="mb-3">
-                  <input type="password" name="password" class="form-control" placeholder="Password" aria-label="Password">
+                  <input type="password" name="password" class="form-control" placeholder="Password" aria-label="Password" required minlength="8">
                 </div>
                 <div class="form-check form-check-info text-start">
                   <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" checked>
@@ -130,7 +131,7 @@
                 <div class="text-center">
                   <button type="submit" class="btn bg-gradient-dark w-100 my-4 mb-2">Sign up</button>
                 </div>
-                <p class="text-sm mt-3 mb-0">Already have an account? <a href="javascript:;" class="text-dark font-weight-bolder">Sign in</a></p>
+                <p class="text-sm mt-3 mb-0">Already have an account? <a href="{{ route('login') }}" class="text-dark font-weight-bolder">Sign in</a></p>
               </form>
             </div>
           </div>

@@ -42,4 +42,16 @@ class AuthenticationTest extends TestCase
 
         $this->assertGuest();
     }
+
+    public function test_login_page_shows_why_login_failed()
+    {
+        $user = User::factory()->create(['role' => 'magang']);
+
+        $this->from('/login')->post('/login', ['email' => $user->email, 'password' => 'salah'])
+            ->assertRedirect('/login');
+
+        $this->get('/login')
+            ->assertSee(trans('auth.failed'))
+            ->assertSee('value="' . $user->email . '"', false);
+    }
 }

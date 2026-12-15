@@ -27,8 +27,6 @@
   <!-- Nucleo Icons -->
   <link href="tadmin/assets/css/nucleo-icons.css" rel="stylesheet" />
   <link href="tadmin/assets/css/nucleo-svg.css" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
   <link href="tadmin/assets/css/nucleo-svg.css" rel="stylesheet" />
   <!-- CSS Files -->
   <link id="pagestyle" href="tadmin/assets/css/soft-ui-dashboard.css?v=1.0.7" rel="stylesheet" />
@@ -73,14 +71,20 @@
             <div class="card-body">
               <form role="form" method="post" action="{{route('login')}}" class="text-start">
                 @csrf
+                @if (session('status'))
+                  <div class="alert alert-success text-white text-sm py-2" role="alert">{{ session('status') }}</div>
+                @endif
+                @if ($errors->any())
+                  <div class="alert alert-danger text-white text-sm py-2" role="alert">{{ $errors->first() }}</div>
+                @endif
                 <div class="mb-3">
-                  <input type="email" name="email" class="form-control" placeholder="Email" aria-label="Email">
+                  <input type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="Email" aria-label="Email" required autofocus>
                 </div>
                 <div class="mb-3">
-                  <input type="password" name="password" class="form-control" placeholder="Password" aria-label="Password">
+                  <input type="password" name="password" class="form-control" placeholder="Password" aria-label="Password" required>
                 </div>
                 <div class="form-check form-switch">
-                  <input class="form-check-input" type="checkbox" id="rememberMe">
+                  <input class="form-check-input" type="checkbox" id="rememberMe" name="remember">
                   <label class="form-check-label" for="rememberMe">Remember me</label>
                 </div>
                 <div class="text-center">
