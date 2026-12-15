@@ -110,6 +110,10 @@ const setFormHeight = () => {
   formHeight(activePanel);
 };
 
+// Hanya di halaman yang punya form multi-langkah; di halaman lain elemen ini null
+// dan addEventListener melempar TypeError di konsol.
+if (DOMstrings.stepsBar && DOMstrings.stepsForm) {
+
 //STEPS BAR CLICK FUNCTION
 DOMstrings.stepsBar.addEventListener('click', e => {
 
@@ -165,3 +169,5 @@ window.addEventListener('load', setFormHeight, false);
 
 //SETTING PROPER FORM HEIGHT ONRESIZE
 window.addEventListener('resize', setFormHeight, false);
+
+}
