@@ -16,14 +16,14 @@ class SAWServiceTest extends TestCase
     }
 
     /**
-     * Test perhitungan SAW dengan mock data
+     * Test perhitungan SAW dengan mock data (skor talent 0-1, lihat SAWService::MAX_SCORE)
      */
     public function test_saw_calculation_with_sample_data()
     {
         $talents = collect([
-            (object)['name' => 'Programming', 'pivot' => (object)['score' => 8]],
-            (object)['name' => 'Design', 'pivot' => (object)['score' => 6]],
-            (object)['name' => 'Communication', 'pivot' => (object)['score' => 7]],
+            (object)['name' => 'Programming', 'pivot' => (object)['score' => 0.8]],
+            (object)['name' => 'Design', 'pivot' => (object)['score' => 0.6]],
+            (object)['name' => 'Communication', 'pivot' => (object)['score' => 0.7]],
         ]);
 
         $weights = [
@@ -48,7 +48,7 @@ class SAWServiceTest extends TestCase
     public function test_saw_with_missing_talents()
     {
         $talents = collect([
-            (object)['name' => 'Programming', 'pivot' => (object)['score' => 10]],
+            (object)['name' => 'Programming', 'pivot' => (object)['score' => 1.0]],
         ]);
 
         $weights = [

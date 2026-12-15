@@ -8,14 +8,12 @@ use Tests\TestCase;
 class ExampleTest extends TestCase
 {
     /**
-     * A basic test example.
-     *
-     * @return void
+     * Beranda hanya untuk pengguna login: tamu diarahkan ke halaman login.
      */
-    public function test_the_application_returns_a_successful_response()
+    public function test_guest_is_redirected_from_home_to_login()
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertRedirect('/login');
     }
 }
