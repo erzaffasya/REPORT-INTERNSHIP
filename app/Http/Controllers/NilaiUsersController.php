@@ -6,6 +6,7 @@ use App\Models\NilaiUsers;
 use App\Models\Divisi;
 use App\Models\Program;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class NilaiUsersController extends Controller
 {
@@ -17,6 +18,11 @@ class NilaiUsersController extends Controller
 
     public function cetakNilai($id, $divisi, $program)
     {
+        // Magang hanya boleh mencetak nilainya sendiri
+        if ((int) $id !== Auth::id() && !Auth::user()->isAdmin()) {
+            abort(403);
+        }
+
         $nilai = NilaiUsers::where('user_id', $id)->where('divisi_id', $divisi)->first();
         $divisiUser = Divisi::find($divisi);
         $programUser = Program::find($program);

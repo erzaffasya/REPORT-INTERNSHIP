@@ -14,11 +14,6 @@ class TalentController extends Controller
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
-    public function create()
-    {
-        return view('admin.talent.tambah');
-    }
-
     public function store(Request $request)
     {
         $request->validate([
@@ -30,20 +25,6 @@ class TalentController extends Controller
         ]);
         return back();
     }
-    public function show($id)
-    {
-        $Talent = Talent::find($id);
-        return view('admin.talent.show', compact('Talent', 'Laporan', 'Akses_talent', 'akses_program', 'Laporanselect'))
-            ->with('i', (request()->input('page', 1) - 1) * 5);
-    }
-
-
-    public function edit($id)
-    {
-        $Talent = Talent::find($id);
-        return view('admin.talent.edit', compact('Talent'));
-    }
-
     public function update(Request $request, $id)
     {
         $request->validate([
@@ -54,7 +35,7 @@ class TalentController extends Controller
         $Talent->name = $request->name;
         $Talent->save();
 
-        return redirect()->route('Program.index')
+        return back()
             ->with('edit', 'Talent Berhasil Diedit');
     }
 

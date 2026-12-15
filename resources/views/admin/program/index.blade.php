@@ -184,9 +184,11 @@
                 </div>
                 <p>Kelola program magang yang sedang berjalan. Lihat detail atau tambahkan program baru sesuai kebutuhan.</p>
             </div>
+            @can('admin')
             <a href="{{ route('Program.create') }}" class="btn btn-add-program d-flex align-items-center gap-2">
                 <i class="fas fa-plus"></i> Tambah Program
             </a>
+            @endcan
         </div>
 
         @if($Program->count() > 0)
@@ -215,6 +217,7 @@
                                         <a class="dropdown-item" href="{{ route('Program.show', $item->id) }}">
                                             <i class="fas fa-eye me-2 text-muted"></i>Detail
                                         </a>
+                                        @can('admin')
                                         <a class="dropdown-item" href="{{ route('Program.edit', $item->id) }}">
                                             <i class="fas fa-edit me-2 text-muted"></i>Ubah
                                         </a>
@@ -222,6 +225,7 @@
                                            onclick="return confirm('Yakin ingin menghapus program ini?')">
                                             <i class="fas fa-trash me-2"></i>Hapus
                                         </a>
+                                        @endcan
                                     </div>
                                 </div>
                             </div>

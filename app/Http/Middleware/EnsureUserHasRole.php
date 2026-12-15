@@ -16,9 +16,7 @@ class EnsureUserHasRole
      */
     public function handle(Request $request, Closure $next, string $role)
     {
-
-        if ($request->user()->role == $role) {
-            // dd($request->)
+        if ($request->user()?->role === $role) {
             return $next($request);
         }
 

@@ -52,7 +52,7 @@ class GuestController extends Controller
     public function detaillaporan($id)
     {
         // $minggu = Laporan::findorFail($minggu);
-        $laporan = Laporan::find($id);
+        $laporan = Laporan::findOrFail($id);
         return view('guest.view', compact('laporan'));
     }
 }

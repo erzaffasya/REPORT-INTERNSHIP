@@ -17,7 +17,7 @@ class LaporanController extends Controller
             ->orderBy('week_start_date', 'DESC')
             ->orderBy('id', 'DESC')
             ->get();
-        $divisi = Divisi::find($divisi);
+        $divisi = Divisi::findOrFail($divisi);
 
         // Cek apakah sudah ada laporan untuk minggu ini
         $weekStart = Laporan::getMondayOfWeek();
@@ -80,6 +80,11 @@ class LaporanController extends Controller
     public function update(Request $request, $id)
     {
         $Laporan = Laporan::findOrFail($id);
+
+        // Hanya pemilik laporan (atau admin) yang boleh mengisi/mengubahnya
+        if ((int) $Laporan->user_id !== (int) Auth::id() && !Auth::user()->isAdmin()) {
+            abort(403);
+        }
 
         // Update laporan harian
         $days = ['senin', 'selasa', 'rabu', 'kamis', 'jumat'];
