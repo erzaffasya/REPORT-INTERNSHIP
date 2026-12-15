@@ -71,6 +71,16 @@ class User extends Authenticatable
     }
 
     /**
+     * Admin boleh membuka semua divisi; peserta hanya divisi yang ia ikuti
+     * (melihat laporan rekan satu divisi memang alur yang dipakai).
+     */
+    public function canAccessDivisi($divisiId): bool
+    {
+        return $this->isAdmin()
+            || Akses_divisi::where('user_id', $this->id)->where('divisi_id', $divisiId)->exists();
+    }
+
+    /**
      * Cek apakah user adalah admin
      */
     public function isAdmin()

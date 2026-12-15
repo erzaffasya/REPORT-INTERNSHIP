@@ -192,8 +192,9 @@
                                                         <i class="fas fa-user-edit text-secondary"></i>
                                                     </a> --}}
                                                 @can('admin')
-                                                    <a href="{{ url('destroyAksesDivisi', $item->id) }}"
-                                                        data-bs-toggle="tooltip" data-bs-original-title="Delete product">
+                                                    <a href="{{ route('aksesDivisi.destroy', $item->id) }}"
+                                                        data-method="delete" data-confirm="Hapus anggota ini?"
+                                                        data-bs-toggle="tooltip" data-bs-original-title="Hapus anggota">
                                                         <i class="fas fa-trash text-secondary"></i>
                                                     </a>
                                                 @endcan

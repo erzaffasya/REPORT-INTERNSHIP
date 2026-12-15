@@ -535,9 +535,9 @@
                                            class="btn btn-divisi btn-divisi-edit">
                                             <i class="fas fa-edit me-1"></i>Edit
                                         </a>
-                                        <a href="{{ url('destroyDivisi', $item->id) }}"
+                                        <a href="{{ route('Divisi.destroy', $item->id) }}"
                                            class="btn btn-divisi btn-divisi-delete"
-                                           onclick="return confirm('Yakin hapus divisi ini?')">
+                                           data-method="delete" data-confirm="Yakin hapus divisi ini?">
                                             <i class="fas fa-trash"></i>
                                         </a>
                                     @endcan
@@ -594,9 +594,9 @@
                                     @can('admin')
                                         <td>
                                             @if (!$item->isDivisi())
-                                                <a href="{{ url('destroyAksesProgram', $item->id) }}"
+                                                <a href="{{ route('aksesProgram.destroy', $item->id) }}"
                                                    class="action-icon delete" title="Hapus"
-                                                   onclick="return confirm('Hapus anggota ini?')">
+                                                   data-method="delete" data-confirm="Hapus anggota ini?">
                                                     <i class="fas fa-trash"></i>
                                                 </a>
                                                 <a href="{{ url('rekomendasi/' . $item->user->id . '/program/' . $item->program_id) }}"

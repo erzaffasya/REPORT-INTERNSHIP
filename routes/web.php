@@ -44,6 +44,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/Program/{program}/Divisi/{id}/riwayat-laporan', [DivisiController::class, 'riwayatLaporan'])->name('riwayatLaporan');
     Route::get('/cetak-nilai/{id}/{divisi}/{program}', [NilaiUsersController::class, 'cetakNilai'])->name('cetak-nilai');
 
+    // Dulu halaman publik tanpa login; kini admin atau anggota divisi (dicek di controller)
+    Route::get('/guest/Program/{program}/Divisi/{id}', [GuestController::class, 'show']);
+    Route::get('/Lihat-laporan', [GuestController::class, 'lihatlaporan'])->name('guestlihatlaporan');
+    Route::get('/Lihat-laporan/Data', [GuestController::class, 'carilaporan'])->name('filterlaporan');
+    Route::get('/Detail-laporan/{id}', [GuestController::class, 'detaillaporan'])->name('guestdetaillaporan');
+
     Route::middleware('role:admin')->group(function () {
         Route::get('/rekomendasi/{id}/program/{program}', [RecommendationController::class, 'recommend'])->name('rekomendasi-divisi');
         Route::resource('talent', TalentController::class)->only(['index', 'store', 'update', 'destroy']);
@@ -52,19 +58,19 @@ Route::middleware('auth')->group(function () {
         Route::put('/verif-laporan/{id}', [LaporanController::class, 'veriflaporan'])->name('veriflaporan');
 
         Route::resource('Program', ProgramController::class)->only(['create', 'store', 'edit', 'update']);
-        Route::get('destroyProgram/{id}', [ProgramController::class, 'destroy']);
+        Route::delete('Program/{id}', [ProgramController::class, 'destroy'])->name('Program.destroy');
         Route::resource('Divisi', DivisiController::class)->only(['index', 'create', 'store', 'edit', 'update']);
-        Route::get('destroyDivisi/{id}', [DivisiController::class, 'destroy']);
+        Route::delete('Divisi/{id}', [DivisiController::class, 'destroy'])->name('Divisi.destroy');
 
         Route::controller(AksesProgramController::class)->group(function () {
             Route::get('tambahAksesProgram/{id}', 'create');
             Route::post('storeAksesProgram', 'store');
-            Route::get('destroyAksesProgram/{id}', 'delete');
+            Route::delete('akses-program/{id}', 'delete')->name('aksesProgram.destroy');
         });
         Route::controller(AksesDivisiController::class)->group(function () {
             Route::get('tambahAksesDivisi/{id}', 'create');
             Route::post('storeAksesDivisi', 'store');
-            Route::get('destroyAksesDivisi/{id}', 'delete');
+            Route::delete('akses-divisi/{id}', 'delete')->name('aksesDivisi.destroy');
         });
         Route::controller(UserController::class)->group(function () {
             Route::get('user', 'index');
@@ -75,13 +81,6 @@ Route::middleware('auth')->group(function () {
 
             Route::post('addTalentUser/{id}', 'addTalentUser')->name('addTalentUser');
             Route::post('talent-user', 'updateTalent')->name('updateTalentUser');
-        });
-
-        Route::get('/rekomendasi', function () {
-            return view('admin.anggota.rekomendasi');
-        });
-        Route::get('/masternilai', function () {
-            return view('admin.anggota.masternilai');
         });
 
         Route::get('/penilaian/{id}/{divisi}', [NilaiUsersController::class, 'index'])->name('penilaian');
@@ -96,11 +95,5 @@ Route::middleware('auth')->group(function () {
     // Didaftarkan sesudah Program/create agar "create" tidak ditangkap sebagai {Program}.
     Route::get('Program/{Program}', [ProgramController::class, 'show'])->name('Program.show');
 });
-
-Route::get('/Eksternal/{slug}', [GuestController::class, 'index']);
-Route::get('/guest/Program/{program}/Divisi/{id}', [GuestController::class, 'show']);
-Route::get('/Lihat-laporan', [GuestController::class, 'lihatlaporan'])->name('guestlihatlaporan');
-Route::get('/Lihat-laporan/Data', [GuestController::class, 'carilaporan'])->name('filterlaporan');
-Route::get('/Detail-laporan/{id}', [GuestController::class, 'detaillaporan'])->name('guestdetaillaporan');
 
 require __DIR__ . '/auth.php';

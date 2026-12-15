@@ -679,9 +679,9 @@
                                     @can('admin')
                                         <td>
                                             <div class="d-flex gap-1">
-                                                <a href="{{ url('destroyAksesDivisi', $item->id) }}"
+                                                <a href="{{ route('aksesDivisi.destroy', $item->id) }}"
                                                    class="btn btn-action btn-action-danger"
-                                                   onclick="return confirm('Hapus anggota ini?')">
+                                                   data-method="delete" data-confirm="Hapus anggota ini?">
                                                     <i class="fas fa-trash"></i>
                                                 </a>
                                                 <a href="{{ url('penilaian/' . $item->user->id . '/' . $item->divisi->id) }}"

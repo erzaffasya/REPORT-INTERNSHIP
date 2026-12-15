@@ -221,8 +221,8 @@
                                         <a class="dropdown-item" href="{{ route('Program.edit', $item->id) }}">
                                             <i class="fas fa-edit me-2 text-muted"></i>Ubah
                                         </a>
-                                        <a class="dropdown-item text-danger" href="{{ url('destroyProgram', $item->id) }}"
-                                           onclick="return confirm('Yakin ingin menghapus program ini?')">
+                                        <a class="dropdown-item text-danger" href="{{ route('Program.destroy', $item->id) }}"
+                                           data-method="delete" data-confirm="Yakin ingin menghapus program ini?">
                                             <i class="fas fa-trash me-2"></i>Hapus
                                         </a>
                                         @endcan

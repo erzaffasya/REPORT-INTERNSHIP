@@ -35,4 +35,22 @@
         Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
     }
 </script>
+<script>
+    // Tautan hapus (<a href=URL data-method="delete" data-confirm="...">) dikirim sebagai
+    // form DELETE ber-CSRF, supaya hapus tidak bisa dipicu lewat GET/tautan dari situs lain.
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest('a[data-method="delete"]');
+        if (!link) return;
+        e.preventDefault();
+        if (link.dataset.confirm && !confirm(link.dataset.confirm)) return;
+        var form = document.createElement('form');
+        form.method = 'POST';
+        form.action = link.href;
+        form.style.display = 'none';
+        form.innerHTML = '<input type="hidden" name="_token" value="{{ csrf_token() }}">'
+            + '<input type="hidden" name="_method" value="DELETE">';
+        document.body.appendChild(form);
+        form.submit();
+    });
+</script>
 @stack('scripts')

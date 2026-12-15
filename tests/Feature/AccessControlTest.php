@@ -48,11 +48,11 @@ class AccessControlTest extends TestCase
     {
         $program = $this->program();
 
-        $this->delete('/Program/' . $program->id)->assertStatus(405);
+        $this->delete('/Program/' . $program->id)->assertRedirect('/login');
         $this->get('/laporan')->assertNotFound();
         $this->actingAs($this->user('admin'))->get('/cetaknilai')->assertNotFound();
         auth()->logout();
-        $this->get('/destroyProgram/' . $program->id)->assertRedirect('/login');
+        $this->get('/destroyProgram/' . $program->id)->assertNotFound();
 
         $this->assertDatabaseHas('program', ['id' => $program->id]);
     }
@@ -74,8 +74,8 @@ class AccessControlTest extends TestCase
         $this->post('/storeUser', [
             'name' => 'x', 'email' => 'x@x.test', 'password' => 'secret', 'role' => 'admin',
         ])->assertForbidden();
-        $this->get('/destroyProgram/' . $program->id)->assertForbidden();
-        $this->get('/destroyDivisi/' . $divisi->id)->assertForbidden();
+        $this->delete('/Program/' . $program->id)->assertForbidden();
+        $this->delete('/Divisi/' . $divisi->id)->assertForbidden();
         $this->get('/Program/create')->assertForbidden();
         $this->get('/talent')->assertForbidden();
         $this->post('/berita-acara/' . $divisi->id, ['judul' => 'j', 'deskripsi' => 'd'])->assertForbidden();
@@ -187,7 +187,7 @@ class AccessControlTest extends TestCase
         $this->member($magang, $divisiB);
         $akses = Akses_divisi::where('divisi_id', $divisiA->id)->first();
 
-        $this->actingAs($admin)->get('/destroyAksesDivisi/' . $akses->id)->assertRedirect();
+        $this->actingAs($admin)->delete('/akses-divisi/' . $akses->id)->assertRedirect();
 
         $this->assertDatabaseMissing('akses_divisi', ['id' => $akses->id]);
         $this->assertDatabaseMissing('nilai_users', ['user_id' => $magang->id, 'divisi_id' => $divisiA->id]);

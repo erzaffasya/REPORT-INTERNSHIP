@@ -6,11 +6,10 @@ use App\Models\Akses_divisi;
 use App\Models\Divisi;
 use App\Models\Laporan;
 use Carbon\Carbon;
-use App\Models\Akses_program;
 use App\Models\BeritaAcara;
-use App\Models\NilaiUsers;
 use App\Models\Talent;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DivisiController extends Controller
 {
@@ -43,14 +42,11 @@ class DivisiController extends Controller
     }
     public function show($program, $divisi)
     {
-        $akses_program = Akses_program::where('program_id', 'id')->get();
-        $Akses_divisi = Akses_divisi::where('divisi_id', $divisi)->get();
-        // dd($Akses_divisi);
-        $beritaAcara = BeritaAcara::where('divisi_id', $divisi)->orderBy('created_at', 'desc')->limit(3)->get();
-        $Divisi = Divisi::find($divisi);
-        $Laporan = Laporan::where('divisi_id', $divisi)->get();
-        $Laporanselect = Laporan::find($divisi);
-        return view('admin.divisi.show', compact('Divisi', 'Laporan', 'beritaAcara', 'Akses_divisi', 'akses_program', 'Laporanselect', 'program'))
+        $Divisi = $this->authorizedDivisi($divisi);
+        $Akses_divisi = Akses_divisi::where('divisi_id', $Divisi->id)->get();
+        $beritaAcara = BeritaAcara::where('divisi_id', $Divisi->id)->orderBy('created_at', 'desc')->limit(3)->get();
+        $Laporan = Laporan::where('divisi_id', $Divisi->id)->get();
+        return view('admin.divisi.show', compact('Divisi', 'Laporan', 'beritaAcara', 'Akses_divisi', 'program'))
             ->with('i', (request()->input('page', 1) - 1) * 5);
     }
 
@@ -81,19 +77,29 @@ class DivisiController extends Controller
 
     public function destroy($id)
     {
-        $divisi = Divisi::find($id);
-        NilaiUsers::where('user_id', $divisi->user_id)->where('divisi_id', $id)->delete();
-        $divisi->delete();
+        // nilai_users, akses_divisi, laporan ikut terhapus lewat FK cascade
+        Divisi::findOrFail($id)->delete();
         return back()
             ->with('delete', 'Divisi Berhasil Dihapus');
     }
 
     public function riwayatLaporan($program, $divisi)
     {
-        $Divisi = Divisi::find($divisi);
-        $Akses_divisi = Akses_divisi::where('divisi_id', $divisi)->get();
-        $Laporan = Laporan::where('divisi_id', $divisi)->orderBy('created_at', 'desc')->get();
+        $Divisi = $this->authorizedDivisi($divisi);
+        $Akses_divisi = Akses_divisi::where('divisi_id', $Divisi->id)->get();
+        $Laporan = Laporan::where('divisi_id', $Divisi->id)->orderBy('created_at', 'desc')->get();
 
         return view('admin.divisi.riwayat-laporan', compact('Divisi', 'Laporan', 'Akses_divisi', 'program'));
+    }
+
+    /**
+     * Halaman divisi memuat nama & laporan seluruh anggota: hanya admin dan anggota divisi itu.
+     */
+    private function authorizedDivisi($divisi): Divisi
+    {
+        $Divisi = Divisi::findOrFail($divisi);
+        abort_unless(Auth::user()->canAccessDivisi($Divisi->id), 403);
+
+        return $Divisi;
     }
 }

@@ -86,11 +86,11 @@ class LaporanHtmlTest extends TestCase
             [$admin, '/view-laporan/' . $laporan->id],
             [$admin, "/Program/{$program->id}/Divisi/{$divisi->id}"],
             [$admin, "/Program/{$program->id}/Divisi/{$divisi->id}/riwayat-laporan"],
-            [null, '/Detail-laporan/' . $laporan->id],
+            [$admin, '/Detail-laporan/' . $laporan->id],
         ];
 
         foreach ($pages as [$user, $url]) {
-            $user ? $this->actingAs($user) : auth()->logout();
+            $this->actingAs($user);
             $html = $this->get($url)->assertOk()->getContent();
 
             $this->assertStringContainsString('Tebal', $html, $url);
