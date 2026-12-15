@@ -64,7 +64,7 @@ class ProgramController extends Controller
         $Program = Program::where('id', $id)->first();
         $today = Carbon::now();
         $end = Carbon::parse($Program->periode_berakhir);
-        $periode = $today->diffInDays($end, false);
+        $periode = (int) $today->diffInDays($end, false);
         $userDivision = Auth::user()->getDivisionForProgram($Program->id);
         // dd($userDivision);
         return view('admin.program.show', compact('Program', 'Akses_program', 'userDivision', 'Divisi', 'periode', 'user'))
@@ -133,7 +133,7 @@ class ProgramController extends Controller
         $program = Program::all();
         $data = NULL;
         foreach ($program as $item) {
-            $date_diff = Carbon::parse($item->periode_mulai)->diffInDays(Carbon::parse($item->periode_berakhir), false) + 1;
+            $date_diff = (int) Carbon::parse($item->periode_mulai)->diffInDays(Carbon::parse($item->periode_berakhir), false) + 1;
             if ($date_diff >= "0") {
                 $divisi = Divisi::select('akses_divisi.user_id', 'akses_divisi.divisi_id', 'divisi.program_id')->join('akses_divisi', 'akses_divisi.divisi_id', 'divisi.id')->where('divisi.program_id', $item->id)->get();
                 foreach ($divisi as $divisis) {

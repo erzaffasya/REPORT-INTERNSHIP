@@ -18,7 +18,7 @@ class GuestController extends Controller
         $Divisi = Divisi::all();
         $Program = Program::where('slug', $slug)->first();
         $Akses_program = Akses_program::where('program_id', $Program->id)->get();
-        $periode = Carbon::parse($Program->periode_mulai)->diffInDays(Carbon::parse($Program->periode_berakhir), false) + 1;
+        $periode = (int) Carbon::parse($Program->periode_mulai)->diffInDays(Carbon::parse($Program->periode_berakhir), false) + 1;
         // dd($Akses_program);
         return view('guest.show', compact('Divisi', 'Program', 'periode', 'Akses_program'));
     }
