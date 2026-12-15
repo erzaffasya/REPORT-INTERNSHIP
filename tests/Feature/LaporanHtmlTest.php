@@ -23,11 +23,41 @@ class LaporanHtmlTest extends TestCase
 
         $this->assertStringContainsString('<strong>Tebal</strong>', $clean);
         $this->assertStringContainsString('<em>miring</em>', $clean);
-        $this->assertStringContainsString('<li style="color: red">butir</li>', $clean);
+        $this->assertStringContainsString('<li style="color: red;">butir</li>', $clean);
         $this->assertStringNotContainsString('<script', $clean);
         $this->assertStringNotContainsString('onerror', $clean);
         $this->assertStringNotContainsString('javascript:', $clean);
         $this->assertSame('', Laporan::sanitizeHtml(null));
+    }
+
+    public function test_style_only_keeps_text_and_table_formatting()
+    {
+        $overlay = '<div style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 9999; background-color: white">Login ulang</div>';
+        $clean = Laporan::sanitizeHtml($overlay);
+
+        $this->assertStringNotContainsString('position', $clean);
+        $this->assertStringNotContainsString('z-index', $clean);
+        $this->assertStringContainsString('width: 100%; height: 100%; background-color: white;', $clean);
+
+        $clean = Laporan::sanitizeHtml('<p style="background-color: url(https://evil.test/x.png); color: red">a</p>'
+            . '<p style="color: expression(alert(1))">b</p><p style="font-weight: bold; color: re\\64">c</p>');
+
+        $this->assertStringNotContainsString('url(', $clean);
+        $this->assertStringNotContainsString('expression', $clean);
+        $this->assertStringNotContainsString('\\', $clean);
+        $this->assertStringContainsString('<p style="color: red;">a</p>', $clean);
+        $this->assertStringContainsString('<p>b</p>', $clean);
+        $this->assertStringContainsString('<p style="font-weight: bold;">c</p>', $clean);
+    }
+
+    public function test_table_border_kept_and_ids_dropped()
+    {
+        $clean = Laporan::sanitizeHtml('<table border="1" style="border-collapse: collapse; border: 1px solid #000"><tr><td id="login-form" style="vertical-align: top">x</td></tr></table>');
+
+        $this->assertStringContainsString('border="1"', $clean);
+        $this->assertStringContainsString('border-collapse: collapse; border: 1px solid #000;', $clean);
+        $this->assertStringContainsString('vertical-align: top', $clean);
+        $this->assertStringNotContainsString('id=', $clean);
     }
 
     public function test_long_reports_are_not_truncated()
@@ -66,6 +96,8 @@ class LaporanHtmlTest extends TestCase
             $this->assertStringContainsString('Tebal', $html, $url);
             $this->assertStringNotContainsString('alert("xss")', $html, $url);
             $this->assertStringNotContainsString('onerror="alert(1)"', $html, $url);
+            // Isi editor TinyMCE (textarea) juga harus sudah bersih
+            $this->assertStringNotContainsString('&lt;script', $html, $url);
         }
     }
 }

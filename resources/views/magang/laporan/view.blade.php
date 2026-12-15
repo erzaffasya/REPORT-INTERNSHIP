@@ -562,7 +562,7 @@
                                     @csrf
                                     @method('PUT')
                                     <div class="modal-body">
-                                        <textarea class="form-control tinymce-editor" name="{{ $day }}" rows="5">{{ $laporan->$day }}</textarea>
+                                        <textarea class="form-control tinymce-editor" name="{{ $day }}" rows="5">{{ $laporan->safeHtml($day) }}</textarea>
                                     </div>
                                     <div class="modal-footer">
                                         <button type="button" class="btn btn-modal-cancel" data-bs-dismiss="modal">Batal</button>
@@ -594,7 +594,7 @@
                                         <i class="fas fa-info-circle me-1"></i>
                                         Rangkum aktivitas dan pencapaian Anda selama minggu ini.
                                     </p>
-                                    <textarea class="form-control tinymce-editor" name="mingguan" rows="5">{{ $laporan->mingguan }}</textarea>
+                                    <textarea class="form-control tinymce-editor" name="mingguan" rows="5">{{ $laporan->safeHtml('mingguan') }}</textarea>
                                 </div>
                                 <div class="modal-footer">
                                     <button type="button" class="btn btn-modal-cancel" data-bs-dismiss="modal">Batal</button>

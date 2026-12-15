@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Support\StyleAttributeSanitizer;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizer;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 use Carbon\Carbon;
@@ -139,7 +140,8 @@ class Laporan extends Model
     /**
      * Isi laporan (HTML dari TinyMCE) yang aman ditampilkan dengan {!! !!}.
      * Isian ditulis peserta magang dan dibaca admin/tamu, jadi <script>,
-     * atribut on*, dan URL javascript: dibuang; format teks/tabel/gambar tetap.
+     * atribut on*, id, URL javascript:, dan CSS selain format teks/tabel dibuang;
+     * format teks/tabel/gambar tetap.
      */
     public function safeHtml(string $field): string
     {
@@ -158,6 +160,9 @@ class Laporan extends Model
             (new HtmlSanitizerConfig())
                 ->allowSafeElements()
                 ->allowAttribute('style', '*')
+                ->withAttributeSanitizer(new StyleAttributeSanitizer())
+                ->allowAttribute('border', 'table')
+                ->dropAttribute('id', '*')
                 ->allowRelativeLinks()
                 ->allowRelativeMedias()
                 ->allowMediaSchemes(['http', 'https', 'data'])
